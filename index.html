@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Shoplink | Product Page</title>
+    <style>
+        /* أنيميشن بسيط لرسالة الإضافة للسلة */
+        @keyframes slideIn {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .animate-slide { animation: slideIn 0.3s ease-out; }
+    </style>
+</head>
+<body class="bg-white text-gray-900 font-sans">
+
+    <div id="toast" class="hidden fixed bottom-10 left-1/2 -translate-x-1/2 z-50 bg-black text-white px-8 py-4 rounded-full shadow-2xl animate-slide">
+        تمت الإضافة للسلة بنجاح! 🛍️
+    </div>
+
+    <main class="max-w-7xl mx-auto px-4 py-8 lg:py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            
+            <div class="space-y-4">
+                <div class="aspect-[3/4] overflow-hidden bg-gray-100 rounded-2xl">
+                    <img id="main-image" src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&q=80&w=1200" class="w-full h-full object-cover transition-opacity duration-300">
+                </div>
+                <div class="flex gap-4">
+                    <img onclick="updateGallery(this)" src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&q=80&w=400" class="thumb-img w-20 h-24 object-cover cursor-pointer rounded-lg border-2 border-black">
+                    <img onclick="updateGallery(this)" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=400" class="thumb-img w-20 h-24 object-cover cursor-pointer rounded-lg border-2 border-transparent hover:border-gray-300">
+                    <img onclick="updateGallery(this)" src="https://images.unsplash.com/photo-1529139513477-323c66b8d5b5?auto=format&fit=crop&q=80&w=400" class="thumb-img w-20 h-24 object-cover cursor-pointer rounded-lg border-2 border-transparent hover:border-gray-300">
+                </div>
+            </div>
+
+            <div class="flex flex-col justify-center text-right">
+                <h2 class="text-4xl font-bold mb-4">معطف صوف كلاسيك</h2>
+                <p class="text-2xl text-gray-600 mb-8">950.00 ج.م</p>
+                
+                <div class="mb-8 border-t pt-6">
+                    <h3 class="text-sm font-bold uppercase mb-2">التفاصيل</h3>
+                    <p class="text-gray-500 leading-relaxed">تصميم عصري بخامات صوف طبيعي 100%، مناسب للأجواء الشتوية الرسمية والكاجوال.</p>
+                </div>
+
+                <div class="mb-8">
+                    <h3 class="text-sm font-bold mb-3">اختر المقاس</h3>
+                    <div class="flex flex-row-reverse justify-end gap-3" id="size-container">
+                        <button onclick="selectSize(this)" class="size-btn w-14 h-14 border-2 rounded-xl transition hover:border-black">S</button>
+                        <button onclick="selectSize(this)" class="size-btn w-14 h-14 border-2 rounded-xl transition hover:border-black">M</button>
+                        <button onclick="selectSize(this)" class="size-btn w-14 h-14 border-2 rounded-xl transition hover:border-black">L</button>
+                        <button onclick="selectSize(this)" class="size-btn w-14 h-14 border-2 rounded-xl transition border-black bg-black text-white">XL</button>
+                    </div>
+                </div>
+
+                <button onclick="handleAddToCart()" class="w-full bg-black text-white py-5 rounded-2xl font-bold text-lg hover:bg-gray-800 transition-all active:scale-95 shadow-lg">
+                    إضافة إلى حقيبة التسوق
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // تغيير الصورة الكبيرة وتحديد المصغرة
+        function updateGallery(el) {
+            document.getElementById('main-image').src = el.src;
+            document.querySelectorAll('.thumb-img').forEach(img => img.classList.replace('border-black', 'border-transparent'));
+            el.classList.replace('border-transparent', 'border-black');
+        }
+
+        // اختيار المقاس وتغيير الاستايل
+        function selectSize(btn) {
+            document.querySelectorAll('.size-btn').forEach(b => {
+                b.classList.remove('bg-black', 'text-white', 'border-black');
+                b.classList.add('border-transparent');
+            });
+            btn.classList.add('bg-black', 'text-white', 'border-black');
+        }
+
+        // تفعيل زر الإضافة وإظهار التنبيه الحديث
+        function handleAddToCart() {
+            const toast = document.getElementById('toast');
+            toast.classList.remove('hidden');
+            
+            // إخفاء الرسالة بعد 3 ثواني
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
